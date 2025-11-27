@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>APTOS DR Detection</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 16px;
+      }
+      h1 {
+        font-size: 28px;
+        margin-bottom: 10px;
+        color: #38bdf8;
+      }
+      .card {
+        background: #111827;
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+      .upload-box {
+        border: 2px dashed #4b5563;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      input[type="file"] {
+        margin-top: 8px;
+        color: #e5e7eb;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 16px;
+        background: #22c55e;
+        color: #0b1120;
+        border: none;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #16a34a;
+      }
+      .result {
+        margin-top: 20px;
+        text-align: center;
+      }
+      .prediction-label {
+        font-size: 20px;
+        font-weight: bold;
+        color: #f97316;
+      }
+      .extra-info {
+        font-size: 14px;
+        color: #9ca3af;
+        margin-top: 4px;
+      }
+      .image-preview {
+        margin-top: 16px;
+        text-align: center;
+      }
+      img {
+        max-width: 100%;
+        border-radius: 12px;
+        border: 1px solid #374151;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>APTOS Diabetic Retinopathy Detection</h1>
+
+    <div class="card">
+      <form method="POST" enctype="multipart/form-data">
+        <div class="upload-box">
+          <p>Upload a retina image (PNG/JPG)</p>
+          <input type="file" name="file" accept="image/*" required />
+          <br />
+          <button type="submit">Predict</button>
+        </div>
+      </form>
+
+      {% if uploaded_image %}
+      <div class="result">
+        <div class="prediction-label">Prediction: {{ prediction }}</div>
+        {% if extra_info %}
+        <div class="extra-info">{{ extra_info }}</div>
+        {% endif %}
+      </div>
+
+      <div class="image-preview">
+        <p>Uploaded Image:</p>
+        <img src="{{ uploaded_image }}" alt="Uploaded image" />
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
