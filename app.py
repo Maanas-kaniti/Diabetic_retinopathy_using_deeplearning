@@ -10,7 +10,7 @@ from tensorflow.keras.applications.efficientnet import preprocess_input
 # ========== CONFIG ==========
 UPLOAD_FOLDER = "static/uploads"
 IMG_SIZE = 255
-MODEL_PATH = "final_model.h5"  # <- keep your saved model here
+MODEL_PATH = "Models/final_model.h5"  # <- keep your saved model here
 
 # Class names (order must match your training)
 CLASS_NAMES = ['No DR', 'Mild', 'Moderate', 'Moderate', 'Severe', 'Proliferative'][:5]
